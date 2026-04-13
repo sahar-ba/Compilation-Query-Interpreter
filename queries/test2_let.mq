@@ -1,0 +1,6 @@
+-- Test 2: LET variable used in WHERE clause
+LET minGrade = 15
+
+SELECT name, grade
+FROM students
+WHERE grade >= minGrade

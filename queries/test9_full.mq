@@ -1,0 +1,20 @@
+-- Test 9: Full demo — all features combined
+LET minAge = 20
+LET bonus = 2
+
+-- IF control: only run if threshold is met
+IF minAge > 18 {
+    SELECT name, grade + bonus
+    FROM students
+    WHERE age > minAge AND grade > 13
+}
+
+-- REPEAT: run a query twice
+REPEAT 2 {
+    SELECT name
+    FROM students
+    WHERE grade > 16
+}
+
+-- PRINT a computed value
+PRINT minAge + bonus

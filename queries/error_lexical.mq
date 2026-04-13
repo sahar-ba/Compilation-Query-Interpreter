@@ -1,0 +1,2 @@
+-- Error test: lexical error (unexpected character $)
+SELECT name FROM students WHERE age $ 20

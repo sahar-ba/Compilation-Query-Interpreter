@@ -1,0 +1,4 @@
+-- Test 4: Logical AND / OR conditions
+SELECT name, age, city
+FROM students
+WHERE age > 20 AND city == "Tunis"

@@ -1,0 +1,8 @@
+-- Test 5: IF conditional control structure
+LET threshold = 5
+
+IF threshold > 3 {
+    SELECT name, grade
+    FROM students
+    WHERE grade > 14
+}

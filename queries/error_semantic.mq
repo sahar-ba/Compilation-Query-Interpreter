@@ -1,0 +1,2 @@
+-- Error test: semantic error (column does not exist)
+SELECT salary FROM students

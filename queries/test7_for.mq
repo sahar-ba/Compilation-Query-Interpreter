@@ -1,0 +1,4 @@
+-- Test 7: FOR loop iterating over a table
+FOR student IN students {
+    PRINT name
+}
