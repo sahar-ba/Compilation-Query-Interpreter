@@ -57,7 +57,8 @@ std::shared_ptr<Stmt> Parser::parseStatement() {
     }
 }
 
-std::shared_ptr<SelectStmt> Parser::parseSelect() {
+std::shared_ptr<SelectStmt> Parser::
+parseSelect() {
     expect(TokenType::SELECT, "at start of query");
     auto stmt = std::make_shared<SelectStmt>();
 

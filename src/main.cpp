@@ -7,6 +7,8 @@
 #include "lexer.h"
 #include "parser.h"
 #include "executor.h"
+#include "ast_printer.h"
+#include "first_follow.h"
 
 // ─── ANSI colours ─────────────────────────────────────────────────────────────
 #define CLR_RESET    "\033[0m"
@@ -133,6 +135,12 @@ int main(int argc, char* argv[]) {
                   << "           Show full compilation pipeline (tokens, AST phases, row filtering)\n";
         std::cerr << "  " << CLR_YELLOW << "--tokens" << CLR_RESET
                   << "            Print token table only (lexer output)\n";
+        std::cerr << "  " << CLR_YELLOW << "--ast" << CLR_RESET
+                  << "               Print the abstract syntax tree (parser output)\n";
+        std::cerr << "  " << CLR_YELLOW << "--grammar" << CLR_RESET
+                  << "           Print the LL(1) grammar of MiniQuery\n";
+        std::cerr << "  " << CLR_YELLOW << "--first-follow" << CLR_RESET
+                  << "      Print PREMIER (FIRST) and SUIVANT (FOLLOW) sets\n";
         std::cerr << "  " << CLR_YELLOW << "--csv file:table" << CLR_RESET
                   << "    Load a CSV file as a named table\n\n";
         std::cerr << "Examples:\n";
@@ -144,6 +152,9 @@ int main(int argc, char* argv[]) {
     std::string queryFile = argv[1];
     bool verbose   = false;
     bool showTokens = false;
+    bool showAst = false;
+    bool showGrammar = false;
+    bool showFirstFollow = false;
     std::vector<std::pair<std::string,std::string>> extraCSV;
 
     for (int i = 2; i < argc; i++) {
@@ -152,6 +163,12 @@ int main(int argc, char* argv[]) {
             verbose = true;
         } else if (arg == "--tokens") {
             showTokens = true;
+        } else if (arg == "--ast") {
+            showAst = true;
+        } else if (arg == "--grammar") {
+            showGrammar = true;
+        } else if (arg == "--first-follow") {
+            showFirstFollow = true;
         } else if (arg == "--csv" && i + 1 < argc) {
             std::string spec = argv[++i];
             auto colon = spec.find(':');
@@ -198,6 +215,14 @@ int main(int argc, char* argv[]) {
     // ── PHASE 2: Parsing ──────────────────────────────────────────────────────
     if (verbose) step(2, "SYNTACTIC ANALYSIS  (Parsing → AST)", CLR_YELLOW);
 
+    if (showGrammar || verbose) {
+        if (!verbose) std::cerr << "\n";
+        printGrammar(std::cerr, miniQueryGrammar());
+    }
+    if (showFirstFollow || verbose) {
+        printFirstFollow(std::cerr, miniQueryGrammar());
+    }
+
     Program program;
     try {
         Parser parser(tokens);
@@ -224,6 +249,16 @@ int main(int argc, char* argv[]) {
             else desc += "UnknownStmt";
             std::cerr << CLR_GRAY << desc << CLR_RESET << "\n";
         }
+        std::cerr << "\n";
+    }
+
+    if (showAst) {
+        if (!verbose) std::cerr << "\n";
+        std::cerr << CLR_BOLD << CLR_YELLOW
+                  << "Abstract Syntax Tree" << CLR_RESET << "\n"
+                  << CLR_GRAY << std::string(40, '-') << CLR_RESET << "\n";
+        ASTPrinter printer(std::cerr);
+        printer.print(program);
         std::cerr << "\n";
     }
 
