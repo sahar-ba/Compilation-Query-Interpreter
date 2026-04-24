@@ -1,0 +1,6 @@
+-- Test 3: Arithmetic expressions in SELECT columns
+LET bonus = 2
+
+SELECT name, grade + bonus
+FROM students
+WHERE grade + bonus > 16

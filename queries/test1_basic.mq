@@ -1,0 +1,4 @@
+-- Test 1: Basic SELECT with WHERE condition
+SELECT name, grade
+FROM students
+WHERE age > 20

@@ -1,0 +1,4 @@
+-- Test 8: SELECT * returns all columns
+SELECT *
+FROM students
+WHERE age >= 21

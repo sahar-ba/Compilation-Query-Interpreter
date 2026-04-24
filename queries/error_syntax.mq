@@ -1,0 +1,2 @@
+-- Error test: syntax error (missing column name after SELECT)
+SELECT FROM students

@@ -1,0 +1,6 @@
+-- Test 6: REPEAT loop structure
+REPEAT 2 {
+    SELECT name
+    FROM students
+    WHERE grade > 16
+}
